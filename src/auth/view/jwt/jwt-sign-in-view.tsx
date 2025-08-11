@@ -88,12 +88,12 @@ export function JwtSignInView() {
           color="inherit"
           sx={{ alignSelf: 'flex-end' }}
         >
-          Forgot password?
+          忘记密码?
         </Link>
 
         <Field.Text
           name="password"
-          label="Password"
+          label="密码"
           placeholder="6+ characters"
           type={password.value ? 'text' : 'password'}
           InputLabelProps={{ shrink: true }}
@@ -116,9 +116,9 @@ export function JwtSignInView() {
         type="submit"
         variant="contained"
         loading={isSubmitting}
-        loadingIndicator="Sign in..."
+        loadingIndicator="登陆中..."
       >
-        Sign in
+        登陆
       </LoadingButton>
     </Box>
   );
@@ -126,7 +126,7 @@ export function JwtSignInView() {
   return (
     <>
       <FormHead
-        title="Sign in to your account"
+        title="登陆你的臻果仓管理账号"
         description={
           <>
             {`Don’t have an account? `}

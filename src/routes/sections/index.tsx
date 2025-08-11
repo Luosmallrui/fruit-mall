@@ -10,6 +10,7 @@ import { mainRoutes } from './main';
 import { authDemoRoutes } from './auth-demo';
 import { dashboardRoutes } from './dashboard';
 import { componentsRoutes } from './components';
+import {CONFIG} from "../../config-global";
 
 // ----------------------------------------------------------------------
 
@@ -23,13 +24,7 @@ export function Router() {
        * Skip home page
        * element: <Navigate to={CONFIG.auth.redirectPath} replace />,
        */
-      element: (
-        <Suspense fallback={<SplashScreen />}>
-          <MainLayout>
-            <HomePage />
-          </MainLayout>
-        </Suspense>
-      ),
+      element: <Navigate to={CONFIG.auth.redirectPath} replace />,
     },
 
     // Auth

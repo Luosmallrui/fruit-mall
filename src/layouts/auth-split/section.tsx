@@ -32,9 +32,9 @@ export function Section({
   method,
   layoutQuery,
   methods,
-  title = 'Manage the job',
-  imgUrl = `${CONFIG.assetsDir}/assets/illustrations/illustration-dashboard.webp`,
-  subtitle = 'More effectively with optimized workflows.',
+  title = 'Hi, Welcome back',
+  imgUrl = `${CONFIG.assetsDir}/assets/images/fruit/fruit1.jpg`,
+  subtitle = '臻果仓',
   ...other
 }: SectionProps) {
   const theme = useTheme();
@@ -80,7 +80,12 @@ export function Section({
         component="img"
         alt="Dashboard illustration"
         src={imgUrl}
-        sx={{ width: 1, aspectRatio: '4/3', objectFit: 'cover' }}
+        sx={{
+          width: '100%',
+          height: 'auto',
+          borderRadius: 2,
+          boxShadow: 3
+        }}
       />
 
       {!!methods?.length && method && (
