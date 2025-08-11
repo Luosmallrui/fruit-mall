@@ -90,7 +90,7 @@ export function BreadcrumbsView() {
               ]}
               action={
                 <Button variant="contained" startIcon={<Iconify icon="mingcute:add-line" />}>
-                  New product
+                  新建水果
                 </Button>
               }
             />

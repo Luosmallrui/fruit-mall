@@ -69,6 +69,7 @@ export function ProductListView() {
   const router = useRouter();
 
   const { products, productsLoading } = useGetProducts();
+  console.log(products,1);
 
   const filters = useSetState<IProductTableFilters>({ publish: [], stock: [] });
 
@@ -143,7 +144,7 @@ export function ProductListView() {
     { field: 'category', headerName: 'Category', filterable: false },
     {
       field: 'name',
-      headerName: 'Product',
+      headerName: '水果名',
       flex: 1,
       minWidth: 360,
       hideable: false,
@@ -153,28 +154,28 @@ export function ProductListView() {
     },
     {
       field: 'createdAt',
-      headerName: 'Create at',
+      headerName: '创建时间',
       width: 160,
       renderCell: (params) => <RenderCellCreatedAt params={params} />,
     },
     {
       field: 'inventoryType',
-      headerName: 'Stock',
+      headerName: '库存',
       width: 160,
-      type: 'singleSelect',
+      // type: 'singleSelect',
       valueOptions: PRODUCT_STOCK_OPTIONS,
       renderCell: (params) => <RenderCellStock params={params} />,
     },
     {
       field: 'price',
-      headerName: 'Price',
+      headerName: '价格',
       width: 140,
       editable: true,
       renderCell: (params) => <RenderCellPrice params={params} />,
     },
     {
       field: 'publish',
-      headerName: 'Publish',
+      headerName: '发布状态',
       width: 110,
       type: 'singleSelect',
       editable: true,
@@ -226,11 +227,11 @@ export function ProductListView() {
     <>
       <DashboardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
         <CustomBreadcrumbs
-          heading="List"
+          heading="水果管理"
           links={[
-            { name: 'Dashboard', href: paths.dashboard.root },
-            { name: 'Product', href: paths.dashboard.product.root },
-            { name: 'List' },
+            { name: '库存大盘', href: paths.dashboard.root },
+            { name: '水果', href: paths.dashboard.product.root },
+            { name: '水果列表' },
           ]}
           action={
             <Button
@@ -239,7 +240,7 @@ export function ProductListView() {
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
-              New product
+             新建水果
             </Button>
           }
           sx={{ mb: { xs: 3, md: 5 } }}

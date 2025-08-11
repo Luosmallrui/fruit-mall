@@ -12,11 +12,11 @@ export function ProductCreateView() {
   return (
     <DashboardContent>
       <CustomBreadcrumbs
-        heading="Create a new product"
+        heading="新建水果"
         links={[
-          { name: 'Dashboard', href: paths.dashboard.root },
-          { name: 'Product', href: paths.dashboard.product.root },
-          { name: 'New product' },
+          { name: '库存大盘', href: paths.dashboard.root },
+          { name: '水果', href: paths.dashboard.product.root },
+          { name: '新建水果' },
         ]}
         sx={{ mb: { xs: 3, md: 5 } }}
       />

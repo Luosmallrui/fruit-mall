@@ -43,7 +43,7 @@ export const NewProductSchema = zod.object({
   sku: zod.string().min(1, { message: 'Product sku is required!' }),
   quantity: zod.number().min(1, { message: 'Quantity is required!' }),
   colors: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
-  sizes: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
+  sizes: zod.string().min(1, { message: 'Name is required!' }),
   tags: zod.string().array().min(2, { message: 'Must have at least 2 items!' }),
   gender: zod.string().array().nonempty({ message: 'Choose at least one option!' }),
   price: zod.number().min(1, { message: 'Price should not be $0.00' }),
@@ -84,7 +84,7 @@ export function ProductNewEditForm({ currentProduct }: Props) {
       gender: currentProduct?.gender || [],
       category: currentProduct?.category || PRODUCT_CATEGORY_GROUP_OPTIONS[0].classify[1],
       colors: currentProduct?.colors || [],
-      sizes: currentProduct?.sizes || [],
+      sizes: currentProduct?.sizes || '',
       newLabel: currentProduct?.newLabel || { enabled: false, content: '' },
       saleLabel: currentProduct?.saleLabel || { enabled: false, content: '' },
     }),
@@ -228,7 +228,6 @@ export function ProductNewEditForm({ currentProduct }: Props) {
             options={PRODUCT_COLOR_NAME_OPTIONS}
           />
 
-          <Field.MultiSelect checkbox name="sizes" label="Sizes" options={PRODUCT_SIZE_OPTIONS} />
         </Box>
 
         <Field.Autocomplete
@@ -368,7 +367,7 @@ export function ProductNewEditForm({ currentProduct }: Props) {
       />
 
       <LoadingButton type="submit" variant="contained" size="large" loading={isSubmitting}>
-        {!currentProduct ? 'Create product' : 'Save changes'}
+        {!currentProduct ? '创建水果' : 'Save changes'}
       </LoadingButton>
     </Stack>
   );

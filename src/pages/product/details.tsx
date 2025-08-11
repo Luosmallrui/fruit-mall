@@ -15,6 +15,7 @@ export default function Page() {
   const { id = '' } = useParams();
 
   const { product, productLoading, productError } = useGetProduct(id);
+  console.log(product,"rqwr");
 
   return (
     <>

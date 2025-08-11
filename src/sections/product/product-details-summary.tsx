@@ -180,28 +180,12 @@ export function ProductDetailsSummary({
   const renderSizeOptions = (
     <Stack direction="row">
       <Typography variant="subtitle2" sx={{ flexGrow: 1 }}>
-        Size
+        等级
       </Typography>
 
-      <Field.Select
-        name="size"
-        size="small"
-        helperText={
-          <Link underline="always" color="textPrimary">
-            Size chart
-          </Link>
-        }
-        sx={{
-          maxWidth: 88,
-          [`& .${formHelperTextClasses.root}`]: { mx: 0, mt: 1, textAlign: 'right' },
-        }}
-      >
-        {sizes.map((size) => (
-          <MenuItem key={size} value={size}>
-            {size}
-          </MenuItem>
-        ))}
-      </Field.Select>
+      <Typography variant="body2" color="textPrimary" sx={{ maxWidth: 88, textAlign: 'right' }}>
+        {sizes}
+      </Typography>
     </Stack>
   );
 
@@ -311,9 +295,7 @@ export function ProductDetailsSummary({
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        {renderActions}
 
-        {renderShare}
       </Stack>
     </Form>
   );

@@ -30,6 +30,27 @@ export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
   }
 };
 
+// 新建一个 localAxiosInstance，基于本地localServerUrl
+const localAxiosInstance = axios.create({ baseURL: 'http://0.0.0.0:3002' });
+
+localAxiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => Promise.reject((error.response && error.response.data) || 'Something went wrong!')
+);
+
+// localFetcher，使用本地地址，逻辑和fetcher一样
+export const localFetcher = async (args: string | [string, AxiosRequestConfig]) => {
+  try {
+    const [url, config] = Array.isArray(args) ? args : [args];
+
+    const res = await localAxiosInstance.get(url, { ...config });
+
+    return res.data.data;
+  } catch (error) {
+    console.error('Failed to fetch local:', error);
+    throw error;
+  }
+};
 // ----------------------------------------------------------------------
 
 export const endpoints = {
@@ -53,8 +74,8 @@ export const endpoints = {
     search: '/api/post/search',
   },
   product: {
-    list: '/api/product/list',
-    details: '/api/product/details',
-    search: '/api/product/search',
+    list: '/api/fruit/list',
+    details: '/api/fruit/details',
+    search: '/api/fruit/search',
   },
 };

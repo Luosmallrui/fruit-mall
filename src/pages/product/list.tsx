@@ -18,6 +18,7 @@ export default function Page() {
         <title> {metadata.title}</title>
       </Helmet>
 
+      console.log(products,1);
       <ProductShopView products={products} loading={productsLoading} />
     </>
   );

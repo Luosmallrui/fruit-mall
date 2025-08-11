@@ -113,18 +113,18 @@ export function ProductDetailsReview({
         gridTemplateColumns={{ xs: 'repeat(1, 1fr)', md: 'repeat(3, 1fr)' }}
         sx={{ py: { xs: 5, md: 0 } }}
       >
-        {renderSummary}
+        {/* {renderSummary} */}
 
-        {renderProgress}
+        {/* {renderProgress} */}
 
-        {renderReviewButton}
+        {/* {renderReviewButton} */}
       </Box>
 
       <Divider sx={{ borderStyle: 'dashed' }} />
 
-      <ProductReviewList reviews={reviews} />
+      {/* <ProductReviewList reviews={reviews} /> */}
 
-      <ProductReviewNewForm open={review.value} onClose={review.onFalse} />
+      {/* <ProductReviewNewForm open={review.value} onClose={review.onFalse} /> */}
     </>
   );
 }
