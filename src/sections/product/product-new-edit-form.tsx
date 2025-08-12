@@ -121,6 +121,7 @@ export function ProductNewEditForm({ currentProduct }: Props) {
   }, [currentProduct?.taxes, includeTaxes, setValue]);
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log(data,123)
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       reset();

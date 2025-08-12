@@ -31,7 +31,7 @@ export const fetcher = async (args: string | [string, AxiosRequestConfig]) => {
 };
 
 // 新建一个 localAxiosInstance，基于本地localServerUrl
-const localAxiosInstance = axios.create({ baseURL: 'http://0.0.0.0:3002' });
+const localAxiosInstance = axios.create({ baseURL: 'http://132.232.234.194:3002' });
 
 localAxiosInstance.interceptors.response.use(
   (response) => response,
